@@ -81,7 +81,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   makeChoice: (choice: Choice) => {
     set((state) => {
       // Bug count logic: compromise choices increase bugs, perfectionism reduces them
-      let bugDelta = 0;
+      let bugDelta: number;
       if (choice.type === 'compromise') {
         bugDelta = Math.floor(Math.random() * 5) + 3; // 3-7 bugs
       } else if (choice.type === 'perfectionism') {
